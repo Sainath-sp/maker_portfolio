@@ -30,6 +30,9 @@ maker_portfolio/
 ├── index.html            ← all page content (text, projects, links)
 ├── styles.css            ← all styling; colour tokens at the top (:root)
 ├── script.js             ← scroll effects + the 3D background (POSES array)
+├── sub.js                ← photo zoom (lightbox) used by the subpages
+├── projects/             ← one detail page per project (hexapod.html, robotic-arm.html, humanoid-walking.html, line-follower.html)
+├── wins/                 ← detail pages for achievements (aerothon.html, hardware-hackathon.html)
 ├── README.md
 ├── assets/
 │   ├── resume.pdf        ← ★ PUT YOUR RESUME HERE (see section 4)
@@ -141,6 +144,23 @@ Fonts: **Space Grotesk** (everything) and **JetBrains Mono** (small labels only)
 Browsers without WebGL automatically get a 2D fallback arm.
 
 ---
+
+## 6b. Subpages (project and achievement detail pages)
+
+Each card on the home page that has a detail page links to it (click the photo, the title or *View details* / *Read more*).
+
+| Page | File |
+|---|---|
+| Humanoid Walking | `projects/humanoid-walking.html` |
+| Robotic Arm | `projects/robotic-arm.html` |
+| Hexapod | `projects/hexapod.html` |
+| Line Follower | `projects/line-follower.html` |
+| Aerothon 2025 | `wins/aerothon.html` |
+| Hardware Hackathon | `wins/hardware-hackathon.html` |
+
+**Editing a subpage:** open the file. The text is inside `<section class="prose">` (plain `<p>` and `<ul>` tags). Photos are in `<section class="gallery">`: each `<figure>` has an image and a caption. To add a photo, put the file in `assets/projects/` (or `assets/wins/`) and copy a `<figure>…</figure>` line. Clicking a photo opens it full-size.
+
+**Adding a new subpage:** copy any existing subpage, rename it, change the title, text and photos, then link to it from `index.html` (`<a href="projects/your-page.html">`). Subpages sit one folder deep, so shared files use `../` (for example `../styles.css`). Keep that prefix.
 
 ## 7. Page sections and their IDs
 

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1C1D22">
+<meta name="description" content="A multi-DOF robotic arm modelled in URDF with ROS 2, MoveIt 2 motion planning and Gazebo simulation.">
+<title>Robotic Arm | Sainath Punchbhai</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css">
+<script defer src="../sub.js"></script>
+</head>
+<body class="sub">
+<header class="topbar">
+  <a class="brand" href="../index.html#home" aria-label="Sainath Punchbhai — home"><span class="logo">SP<i>.</i></span></a>
+  <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+</header>
+
+<main class="wrap sub-main c-amber">
+  <section class="sub-hero">
+    <p class="kicker"><i></i> Project 02</p>
+    <h1>Robotic Arm</h1>
+    <div class="chips big"><span>SolidWorks</span><span>ROS 2</span><span>MoveIt 2</span><span>Gazebo</span></div>
+  </section>
+
+  <section class="prose">
+    <p>This project focuses on the design and development of a multi-DOF robotic arm capable of performing object manipulation tasks. Starting from a custom 3D CAD model, I created the complete URDF representation of the robot and developed the necessary ROS2 packages for robot description, visualization, and control. The project provided hands-on experience in robot modeling, kinematics, and ROS2-based system integration.</p>
+    <p>To enable intelligent motion planning, I configured a MoveIt 2 package and implemented Pick-and-Place operations using RViz. The robotic arm can execute planned trajectories while considering joint constraints and workspace limitations. I am currently extending the project through Gazebo simulation and advanced ROS2 integration to build a scalable digital twin for testing, control optimization, and future autonomous applications.</p>
+  </section>
+
+  <section class="gallery" aria-label="Photos">
+    <figure><img src="../assets/projects/arm-1.jpg" alt="MoveIt 2 motion planning in RViz" loading="lazy" decoding="async"><figcaption>MoveIt 2 motion planning in RViz</figcaption></figure>
+    <figure><img src="../assets/projects/arm-2.jpg" alt="Hardware build on the bench" loading="lazy" decoding="async"><figcaption>Hardware build on the bench</figcaption></figure>
+    <figure><img src="../assets/projects/arm-3.jpg" alt="Gazebo simulation" loading="lazy" decoding="async"><figcaption>Gazebo simulation</figcaption></figure>
+  </section>
+
+  <div class="sub-cta"><a class="btn btn-primary" href="../index.html#projects">← Back to all projects</a></div>
+</main>
+
+<footer class="foot wrap"><span class="logo">SP<i>.</i></span><span>Design · Build · Test · Iterate</span><a href="#top" onclick="scrollTo(0,0);return false">Top ↑</a></footer>
+<div class="lightbox" id="lb" hidden><button type="button" aria-label="Close">×</button><img alt=""><p></p></div>
+</body>
+</html>
