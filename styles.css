@@ -149,7 +149,7 @@ p{font-size:15px;line-height:1.55}
 .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
 .project{overflow:hidden;color:var(--tx)}
 .thumb{aspect-ratio:5/3;color:var(--c);background:rgba(0,0,0,.22);border-bottom:1px solid var(--line);overflow:hidden}
-.thumb svg,.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb svg,.thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb .code{font-size:10.5px;letter-spacing:.04em;text-transform:none;opacity:.9}
 .thumb .code text{font-family:var(--mono);font-weight:500}
 .p-body{padding:var(--pad);display:grid;gap:8px;position:relative}
@@ -160,6 +160,10 @@ p{font-size:15px;line-height:1.55}
 /* ============ WINS (compact rows) ============ */
 .wins{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
 .win{padding:var(--pad);display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;overflow:hidden}
+.w-img{grid-column:1/-1;margin:-20px -22px 4px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:rgba(0,0,0,.22)}
+.w-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.win:hover .w-img img{transform:scale(1.04)}
+.wins .win:last-child:nth-child(odd){grid-column:1/-1}
 .w-icon{width:44px;height:44px;color:var(--c);transition:.4s}
 .win:hover .w-icon{transform:rotate(-8deg) scale(1.1)}
 .w-body{display:grid;gap:4px;min-width:0}
@@ -216,6 +220,7 @@ p{font-size:15px;line-height:1.55}
 }
 @media (max-width:560px){
   :root{--gap:10px;--pad:14px 16px}
+  .w-img{margin:-14px -16px 4px}
   p{font-size:14px;line-height:1.5}
   h3{font-size:18px}
   .head{margin-bottom:18px}

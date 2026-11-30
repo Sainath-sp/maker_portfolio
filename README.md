@@ -35,7 +35,8 @@ maker_portfolio/
 │   ├── resume.pdf        ← ★ PUT YOUR RESUME HERE (see section 4)
 │   ├── profile.png       ← your portrait photo (hero section)
 │   ├── favicon.svg       ← browser-tab icon
-│   └── projects/         ← (optional, create it) real project photos
+│   ├── projects/         ← project photos: humanoid.jpg, arm.jpg, hexapod.jpg, line-follower.jpg
+│   └── wins/             ← achievement photos: addc.jpg, aerothon.jpg, hackathon.jpg, robothon.jpg
 └── vendor/
     ├── three.min.js      ← three.js, self-hosted
     └── *.woff2           ← self-hosted fonts (Space Grotesk, JetBrains Mono)
@@ -100,27 +101,24 @@ Add or remove `<span>…</span>` items freely. Current skills include Reinforcem
 ### Projects
 `index.html` → section `<!-- PROJECTS -->`. Each project is an `<article class="project …">` with:
 
-- `.thumb` – the picture (currently an animated SVG)
+- `.thumb` – the picture: `<img src="assets/projects/….jpg">`
 - `.p-num` – the number (01, 02, …)
 - `<h3>` – title
 - `<p>` – one-line description
 - `.chips` – 2–3 tech tags
 
-To **add a project**, copy a full `<article class="project …">…</article>` block, paste it after the last one,
-and change the number, title, description and chips. Pick a colour class: `c-amber`, `c-light`, `c-soft` or `c-clay`.
+**Project order** is simply the order of the `<article>` blocks in the file (currently: Humanoid, Robotic Arm, Hexapod, Line Follower). Move a block up or down to reorder, then fix the `p-num` numbers.
 
-The layout is a 2-column grid (`.projects` in `styles.css`). It collapses to one column on phones.
+To **add a project**, copy a full `<article class="project …">…</article>` block, paste it where you want it, and change the image, number, title, description and chips. Pick a colour class: `c-amber`, `c-light`, `c-soft` or `c-clay`.
 
-**Using a real photo instead of the animated SVG:** put the image in `assets/projects/` and replace the `<svg>…</svg>` inside `.thumb` with:
+**Changing a photo:** save the new image in `assets/projects/` (landscape, about 1200 px wide, JPG, under ~200 KB) and change the `src`. If the subject is cut off, tweak the crop with `style="object-position:50% 30%"` (left/right %, top/bottom %).
 
-```html
-<img src="assets/projects/humanoid.jpg" alt="Humanoid walking simulation">
-```
-
-Use a 5:3 landscape image (for example 1000×600 px).
+The layout is a 2-column grid (`.projects` in `styles.css`) and becomes one column on phones.
 
 ### Wins, and Teams & Leadership
-`index.html` → sections `<!-- ACHIEVEMENTS -->` and `<!-- EXPERIENCE -->`. Each entry is a small, self-explanatory block; copy one to add another.
+**Wins:** `index.html` → section `<!-- ACHIEVEMENTS -->`. Each win is an `<article class="win …">`. A photo is optional: include the `<div class="w-img"><img src="assets/wins/….jpg" alt="…"></div>` line to show one, or delete that line for a text-only card (the e-Yantra card has none). Use the same `object-position` trick as projects to adjust cropping. A lone last card automatically stretches full width.
+
+**Teams & Leadership:** section `<!-- EXPERIENCE -->`. Each entry is a self-explanatory block; copy one to add another.
 
 ### Colours and fonts
 Top of `styles.css` (`:root` tokens): background, steel, soft, text, amber, clay.
