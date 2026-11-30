@@ -146,7 +146,7 @@ p{font-size:15px;line-height:1.55}
 .pulse{animation:blink 1.4s infinite}
 
 /* ============ PROJECTS ============ */
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--gap)}
 .project{overflow:hidden;color:var(--tx)}
 .thumb{aspect-ratio:5/3;color:var(--c);background:rgba(0,0,0,.22);border-bottom:1px solid var(--line);overflow:hidden}
 .thumb svg,.thumb img{width:100%;height:100%;object-fit:cover}

@@ -1,30 +1,171 @@
-# maker_portfolio
+# Sainath Punchbhai — Maker Portfolio
 
-Sainath Punchbhai's portfolio — plain HTML / CSS / JS, no build step.
-A 3D robot arm (three.js) sits in the background and moves as you scroll.
+A single-page portfolio built with plain **HTML / CSS / JavaScript**. There is no build step and no framework.
+A 3D robot arm (three.js) sits in the background and changes pose as you scroll.
 
-## Run locally
+---
+
+## 1. Quick start
+
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
+python3 -m http.server 8000      # run from the repo root
+# then open http://localhost:8000
 ```
 
-## Deploy (GitHub Pages)
-Repo → **Settings → Pages → Deploy from a branch → `main` / root**.
-Live at `https://<your-username>.github.io/maker_portfolio/`
+Any static server works. Opening `index.html` directly also mostly works, but a local server is recommended.
 
-## Things to personalise
-| What | Where |
+## 2. Deploy (GitHub Pages)
+
+1. Push the repo to GitHub.
+2. **Settings → Pages → Build and deployment → Deploy from a branch**
+3. Choose branch `main`, folder `/ (root)`, then **Save**.
+4. The site goes live at `https://<your-username>.github.io/<repo-name>/` after a minute or two.
+
+---
+
+## 3. Repository structure
+
+```
+maker_portfolio/
+├── index.html            ← all page content (text, projects, links)
+├── styles.css            ← all styling; colour tokens at the top (:root)
+├── script.js             ← scroll effects + the 3D background (POSES array)
+├── README.md
+├── assets/
+│   ├── resume.pdf        ← ★ PUT YOUR RESUME HERE (see section 4)
+│   ├── profile.png       ← your portrait photo (hero section)
+│   ├── favicon.svg       ← browser-tab icon
+│   └── projects/         ← (optional, create it) real project photos
+└── vendor/
+    ├── three.min.js      ← three.js, self-hosted
+    └── *.woff2           ← self-hosted fonts (Space Grotesk, JetBrains Mono)
+```
+
+> **Tip:** the copies of `resume.pdf`, `profile.png`, `three.min.js`, `favicon.svg` and the `.woff2` fonts sitting in
+> the **repo root** are older duplicates. The site only uses the copies inside `assets/` and `vendor/`.
+> They are safe to delete once you confirm the site works.
+
+---
+
+## 4. Where to add your resume
+
+| Step | What to do |
 |---|---|
-| Instagram link (currently the generic instagram.com) | search `data-todo="instagram"` in `index.html` (2 places) |
-| GitHub link | `https://github.com/sainath-sp` in `index.html` (2 places) — change if different |
-| Real project photos | In `index.html`, each project has a `.thumb` block — replace its `<svg>` with `<img src="assets/projects/arm.jpg" alt="Robotic arm">` |
-| Arm poses per section | `POSES` array in `script.js` |
-| Colours | `:root` tokens at the top of `styles.css` (bg, steel, soft, tx, amber, clay) |
+| **Folder** | `assets/` |
+| **File name** | `resume.pdf` (exactly this, lowercase) |
+| **How** | Replace the existing `assets/resume.pdf` with your new file, keeping the same name. On GitHub: open `assets/` → **Add file → Upload files** → drop your PDF → **Commit changes**. |
+| **Linked from** | The **Resume** button in the Contact section of `index.html` (`href="assets/resume.pdf"`). |
 
-## Design rules
-- Fonts: **Space Grotesk** (everything) + **JetBrains Mono** (small labels only). Self-hosted in `vendor/`.
-- Palette: amber `#F2A33A`, brick `#C4685F`, text `#ECEBEE`, muted `#AAA8AD`, steel `#606467`, surface `#313B44` on `#1C1D22`.
-- Every heading highlight uses the same `.hl` gradient; every card title is white `h3`.
+Want a different file name (for example `Sainath_Resume.pdf`)? Upload it to `assets/` and update the one link in
+`index.html`: search for `assets/resume.pdf`.
 
-## Structure
-`index.html` · `styles.css` · `script.js` · `vendor/` (three.js + fonts) · `assets/` (profile, resume, tool logos)
+---
+
+## 5. Where to edit social links and contact details
+
+All links live in `index.html`. They appear **twice** — once in the top bar and once in the Contact section —
+so update both. Use your editor's search to find them.
+
+| Link | Search for this in `index.html` | Currently |
+|---|---|---|
+| **LinkedIn** | `linkedin.com/in/` | `https://www.linkedin.com/in/sainathpunchbhai` |
+| **GitHub** | `github.com/` | `https://github.com/sainath-sp` |
+| **Instagram** | `data-todo="instagram"` | generic `https://www.instagram.com/` — **replace with your profile URL** |
+| **Email** | `mailto:` | `sainath.punchbhai@gmail.com` |
+| **Resume** | `assets/resume.pdf` | see section 4 |
+
+After you set your Instagram URL you can delete the `data-todo="instagram"` attribute; it is only a reminder marker.
+
+---
+
+## 6. Editing content
+
+### Hero text and name
+`index.html` → section `<!-- HERO -->`. The intro paragraph is the `<p class="about …">` element. The headline is the `<h1>`.
+The floating tags around the portrait (ROS 2, C++, PCB, CAD) are the `<span class="float …">` items.
+
+### Profile photo
+Replace `assets/profile.png` (square, about 1100×1100 px works best). Keep the file name, or update the `<img src>` in the hero.
+
+### Skills
+`index.html` → section `<!-- SKILLS -->`. Each card is an `<article class="domain …">`.
+Skills are `<span>` chips inside `<div class="chips big">`:
+
+```html
+<div class="chips big"><span>ROS 2</span><span>MuJoCo</span> …</div>
+```
+
+Add or remove `<span>…</span>` items freely. Current skills include Reinforcement Learning, MuJoCo, Neural Networks, ZMP and PID Control Systems (in the Robotics card).
+
+### Projects
+`index.html` → section `<!-- PROJECTS -->`. Each project is an `<article class="project …">` with:
+
+- `.thumb` – the picture (currently an animated SVG)
+- `.p-num` – the number (01, 02, …)
+- `<h3>` – title
+- `<p>` – one-line description
+- `.chips` – 2–3 tech tags
+
+To **add a project**, copy a full `<article class="project …">…</article>` block, paste it after the last one,
+and change the number, title, description and chips. Pick a colour class: `c-amber`, `c-light`, `c-soft` or `c-clay`.
+
+The layout is a 2-column grid (`.projects` in `styles.css`). It collapses to one column on phones.
+
+**Using a real photo instead of the animated SVG:** put the image in `assets/projects/` and replace the `<svg>…</svg>` inside `.thumb` with:
+
+```html
+<img src="assets/projects/humanoid.jpg" alt="Humanoid walking simulation">
+```
+
+Use a 5:3 landscape image (for example 1000×600 px).
+
+### Wins, and Teams & Leadership
+`index.html` → sections `<!-- ACHIEVEMENTS -->` and `<!-- EXPERIENCE -->`. Each entry is a small, self-explanatory block; copy one to add another.
+
+### Colours and fonts
+Top of `styles.css` (`:root` tokens): background, steel, soft, text, amber, clay.
+
+| Token role | Hex |
+|---|---|
+| Background | `#1C1D22` |
+| Surface | `#313B44` |
+| Amber (highlight) | `#F2A33A` |
+| Brick / clay | `#C4685F` |
+| Text | `#ECEBEE` |
+| Muted | `#AAA8AD` |
+| Steel | `#606467` |
+
+Fonts: **Space Grotesk** (everything) and **JetBrains Mono** (small labels only), self-hosted in `vendor/`.
+
+### 3D background arm
+`script.js` → the `POSES` array at the top. One row per page section:
+`[yaw, shoulder, elbow, wrist, roll, grip, arm-x]`. Change numbers to change how the arm moves while scrolling.
+Browsers without WebGL automatically get a 2D fallback arm.
+
+---
+
+## 7. Page sections and their IDs
+
+| Nav label | Section id | Content |
+|---|---|---|
+| (top) | `#hero` | Intro, portrait |
+| Skills | `#skills` | Domain cards with skill chips |
+| Projects | `#projects` | Project cards |
+| Wins | `#achievements` | Competitions and milestones |
+| Teams | `#experience` | Clubs and leadership timeline |
+| Contact | `#contact` | Email button, social links, resume |
+
+## 8. Design rules
+
+- Every heading highlight uses the same `.hl` gradient.
+- Every card title is a white `h3`.
+- Mono font is for small uppercase labels only.
+- Animations respect `prefers-reduced-motion`.
+
+## 9. Checklist before publishing
+
+- [ ] `assets/resume.pdf` is your latest resume
+- [ ] Instagram URL replaced (top bar **and** Contact section)
+- [ ] LinkedIn / GitHub / email checked in both places
+- [ ] `assets/profile.png` is your photo
+- [ ] Opened the site on a phone-width window
